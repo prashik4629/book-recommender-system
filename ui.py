@@ -1,11 +1,13 @@
 import streamlit as st
 import pickle
 import numpy as np
+import os
 
-# Load models
-popular_df = pickle.load(open('model/popular.pkl','rb'))
-pt = pickle.load(open('model/books.pkl','rb'))
-similarity_scores = pickle.load(open('model/similarity.pkl','rb'))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+popular_df = pickle.load(open(os.path.join(BASE_DIR,"model/popular.pkl"),"rb"))
+pt = pickle.load(open(os.path.join(BASE_DIR,"model/books.pkl"),"rb"))
+similarity_scores = pickle.load(open(os.path.join(BASE_DIR,"model/similarity.pkl"),"rb"))
 
 # Recommend function
 def recommend(book_name):
